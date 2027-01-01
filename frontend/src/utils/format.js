@@ -10,6 +10,7 @@ export function formatBytes(bytes) {
 export function formatCurrency(usd) {
   const num = Number(usd || 0);
   if (num === 0) return '$0.00';
+  if (num < 0.0001) return `$${num.toFixed(6)}`;
   if (num < 0.01) return `$${num.toFixed(4)}`;
   return `$${num.toFixed(2)}`;
 }

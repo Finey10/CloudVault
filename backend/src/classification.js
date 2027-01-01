@@ -175,14 +175,18 @@ export function computeAnalytics(classifiedFiles, settings) {
     {
       tier: 'S3 Standard',
       files: standardFilesCount,
-      sizeGb: Number((standardSizeBytes / BYTES_PER_GB).toFixed(4)),
-      estimatedCostUsd: Number(((standardSizeBytes / BYTES_PER_GB) * stdRate).toFixed(4)),
+      bytes: standardSizeBytes,
+      sizeMb: Number((standardSizeBytes / (1024 ** 2)).toFixed(3)),
+      sizeGb: Number((standardSizeBytes / BYTES_PER_GB).toFixed(6)),
+      estimatedCostUsd: Number(((standardSizeBytes / BYTES_PER_GB) * stdRate).toFixed(6)),
     },
     {
       tier: 'S3 Glacier Flexible',
       files: glacierFilesCount,
-      sizeGb: Number((glacierSizeBytes / BYTES_PER_GB).toFixed(4)),
-      estimatedCostUsd: Number(((glacierSizeBytes / BYTES_PER_GB) * glacierRate).toFixed(4)),
+      bytes: glacierSizeBytes,
+      sizeMb: Number((glacierSizeBytes / (1024 ** 2)).toFixed(3)),
+      sizeGb: Number((glacierSizeBytes / BYTES_PER_GB).toFixed(6)),
+      estimatedCostUsd: Number(((glacierSizeBytes / BYTES_PER_GB) * glacierRate).toFixed(6)),
     },
   ];
 
@@ -194,15 +198,15 @@ export function computeAnalytics(classifiedFiles, settings) {
   const costComparison = [
     {
       scenario: 'All in Standard',
-      monthlyCostUsd: Number(standardBaselineCostUsd.toFixed(4)),
+      monthlyCostUsd: Number(standardBaselineCostUsd.toFixed(6)),
     },
     {
       scenario: 'Current S3 Mix',
-      monthlyCostUsd: Number(estimatedMonthlyCostUsd.toFixed(4)),
+      monthlyCostUsd: Number(estimatedMonthlyCostUsd.toFixed(6)),
     },
     {
       scenario: 'After Lifecycle',
-      monthlyCostUsd: Number(projectedAfterLifecycleCost.toFixed(4)),
+      monthlyCostUsd: Number(projectedAfterLifecycleCost.toFixed(6)),
     },
   ];
 
