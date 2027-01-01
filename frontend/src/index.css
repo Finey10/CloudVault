@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#08090c] text-zinc-100 font-sans;
+  }
+}
+
+.tech-panel {
+  @apply bg-[#0d0f14] border border-zinc-800/90 transition-colors duration-150;
+}
+
+.tech-panel-hover {
+  @apply hover:border-zinc-600 hover:bg-[#11141b];
+}
+
+.tech-label {
+  @apply font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500;
+}
+
+.tech-btn-primary {
+  @apply inline-flex items-center gap-2 px-4 py-2 bg-white text-black font-mono text-xs font-semibold uppercase tracking-wider hover:bg-zinc-200 transition disabled:opacity-40;
+}
+
+.tech-btn-secondary {
+  @apply inline-flex items-center gap-2 px-3.5 py-2 bg-transparent text-zinc-200 border border-zinc-700 font-mono text-xs uppercase tracking-wider hover:border-zinc-400 hover:text-white transition disabled:opacity-40;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

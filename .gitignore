@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+backend/.env
+backend/data/metadata.json
+backend/data/settings.json
+*.log
+.DS_Store

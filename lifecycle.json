@@ -1,0 +1,20 @@
+{
+  "Rules": [
+    {
+      "ID": "CloudVault-Archive-Standard-To-Glacier-90d",
+      "Status": "Enabled",
+      "Filter": {
+        "And": {
+          "Prefix": "uploads/",
+          "ObjectSizeGreaterThan": 131072
+        }
+      },
+      "Transitions": [
+        {
+          "Days": 90,
+          "StorageClass": "GLACIER"
+        }
+      ]
+    }
+  ]
+}
