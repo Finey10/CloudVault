@@ -99,6 +99,28 @@ Node.js + Express Backend (http://localhost:5050)
 
 ---
 
+## Deploy on Render (Single Web Service)
+
+CloudVault includes [`render.yaml`](./render.yaml) and production static file serving in `backend/src/server.js`, so Express serves both `/api/*` and the built React dashboard from one Render Web Service:
+
+1. Push your latest code to GitHub (`Finey10/CloudVault`).
+2. In **Render Dashboard**, click **New + → Web Service** and connect your `CloudVault` GitHub repository.
+3. Use these settings:
+   - **Runtime:** `Node`
+   - **Build Command:** `npm run build:render`
+   - **Start Command:** `npm start`
+4. Add these **Environment Variables** in Render (never commit secrets to Git):
+   - `AWS_REGION` = `ap-south-1`
+   - `S3_BUCKET_NAME` = `cloudvault-storage-fin`
+   - `S3_UPLOAD_PREFIX` = `uploads/`
+   - `AWS_ACCESS_KEY_ID` = *(use a fresh IAM key with least-privilege S3 permissions)*
+   - `AWS_SECRET_ACCESS_KEY` = *(matching secret key)*
+5. Click **Create Web Service** and open your `https://<your-service>.onrender.com` URL.
+
+> **Note:** Render's free tier sleeps after ~15 minutes of inactivity and uses an ephemeral filesystem, so `backend/data/metadata.json` (download counts) resets when the container restarts.
+
+---
+
 ## How to Demo This Project (For Team & Viva)
 
 ### Part A — Live AWS S3 Demo (Recommended First)

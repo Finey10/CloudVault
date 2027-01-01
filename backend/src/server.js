@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
@@ -20,13 +23,26 @@ import {
   fetchBucketLifecycleRules,
 } from './s3Service.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const FRONTEND_DIST_DIR = path.resolve(__dirname, '../../frontend/dist');
+
 const app = express();
 const PORT = Number(process.env.PORT) || 5050;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5174';
+const ALLOWED_ORIGINS = new Set(
+  [FRONTEND_ORIGIN, process.env.RENDER_EXTERNAL_URL].filter(Boolean)
+);
 
 app.use(
   cors({
-    origin: FRONTEND_ORIGIN,
+    origin(origin, callback) {
+      // Allow same-origin / server tools (no Origin header) or configured frontend origins
+      if (!origin || ALLOWED_ORIGINS.has(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
   })
 );
@@ -293,6 +309,17 @@ app.put('/api/settings', async (req, res, next) => {
     next(err);
   }
 });
+
+// Serve built React frontend in production (e.g. Render single Web Service)
+if (fs.existsSync(path.join(FRONTEND_DIST_DIR, 'index.html'))) {
+  app.use(express.static(FRONTEND_DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next();
+    }
+    return res.sendFile(path.join(FRONTEND_DIST_DIR, 'index.html'));
+  });
+}
 
 // Centralized error handler
 app.use((err, _req, res, _next) => {
